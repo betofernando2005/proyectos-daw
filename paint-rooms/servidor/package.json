@@ -1,0 +1,10 @@
+{
+  "name": "paint-rooms-servidor",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "socket.io": "^4.8.0"
+  }
+}
