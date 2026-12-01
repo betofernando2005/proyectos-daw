@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cat Clicker</title>
+</head>
+<body>
+
+    <h2>Gato 1</h2>
+    <img id="gato1" src="img/gato1.jpg" alt="Gato 1">
+    <h3 id="contador1">0</h3>
+
+    <h2>Gato 2</h2>
+    <img id="gato2" src="img/gato2.jpg" alt="Gato 2">
+    <h3 id="contador2">0</h3>
+
+    <script>
+        let cont1 = 0;
+        let cont2 = 0;
+
+        document.getElementById("gato1").addEventListener("click", function() {
+            cont1++;
+            document.getElementById("contador1").innerHTML = cont1;
+        });
+
+        document.getElementById("gato2").addEventListener("click", function() {
+            cont2++;
+            document.getElementById("contador2").innerHTML = cont2;
+        });
+    </script>
+
+</body>
+</html>

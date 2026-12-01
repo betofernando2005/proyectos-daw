@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <img id="gato" src="img/gato1.jpg" alt="">
+    <h3 id="contador">0</h3>
+
+    <script>
+        let cont = 0;
+
+        document.getElementById("gato").addEventListener("click", function() {
+            cont++;
+            document.getElementById("contador").innerHTML = cont;
+        });
+    </script>
+
+</body>
+</html>

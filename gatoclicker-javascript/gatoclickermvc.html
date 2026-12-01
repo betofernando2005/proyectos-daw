@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <ul id="llista"></ul>
+    <img id="imgGat" src="" alt="">
+    <h3 id="nomActual"></h3>
+    <h3 id="contActual"></h3>
+</body>
+<script>
+
+let data = {
+        catActive: 0,
+        ncats: 4,
+        gatos: [
+            { name: "Michifu", content: "lorem", image: "img/gato1.jpg", nclicks: 0 },
+            { name: "Minino", content: "lorem2", image: "img/gato2.jpg", nclicks: 0 },
+            { name: "Garfield", content: "lorem", image: "img/gato3.jpg", nclicks: 0 },
+            { name: "Garfield", content: "lorem", image: "img/gato4.jpg", nclicks: 0 }
+        ]
+    };
+
+    let model = {
+        init: function() {
+        },
+        getGatos: function() {
+            return data.gatos;
+        },
+        getGatoActual: function(){
+            return data.gatos[data.catActive];
+        },
+        canviGat: function(id){
+            data.catActive=id;
+        },
+        clickGato: function(){
+            data.gatos[data.catActive].nclicks++;
+        }
+    };
+
+    let controller = {
+        canviGat: function(id){
+            model.canviGat(id);
+            view.renderGatoActual();
+        },
+        clickGato:function(){
+            model.clickGato();
+            view.renderGatoActual();
+        },
+        getGatos: function() {           
+            return model.getGatos();
+        },
+        getGatoActual: function(){
+            return model.getGatoActual();
+        },
+        init: function() {
+            model.init();
+            view.init();
+        }
+    };
+
+    let view = {
+        init: function() {
+            view.renderLlista();
+            view.renderGatoActual(); 
+
+            document.getElementById("imgGat").addEventListener("click",function(){
+                controller.clickGato();                
+            })
+
+        },
+        renderLlista: function(){
+            let datos=controller.getGatos();
+            htmlStr=""
+                datos.forEach((element,index) => {       
+                    htmlStr += `<li id='${index}'>${element.name}</li>`    
+                });
+                document.getElementById("llista").innerHTML=htmlStr;
+
+                 document.getElementById("llista").addEventListener("click",function(e){
+                    console.log("has apretat al gat en la llista" + e.target.id)
+                    controller.canviGat(e.target.id)
+                })
+        },
+        renderGatoActual: function(){
+            let datosGatoActual =  controller.getGatoActual();
+            document.getElementById("imgGat").src=datosGatoActual.image
+            document.getElementById("nomActual").innerHTML=datosGatoActual.name;
+            document.getElementById("contActual").innerHTML=datosGatoActual.nclicks;
+        },
+
+    
+    };
+
+    controller.init();
+
+</script>
+</html>
